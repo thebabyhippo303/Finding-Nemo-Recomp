@@ -30,3 +30,8 @@
   header's section table, which dtk lays out with two extra small
   sections). So the ELF is this build: `dtk elf config` gives its
   `symbols.txt` with 5,587 functions, valid for `main.dol` by address.
+- 00:47 Direct GX profile (`lift/dgx.json`, `dgx_game.py` with the ELF's
+  names): GXBegin `80096620` (header store `800966CC`, vertex count in r30),
+  `__GXData` at `r13-20160`, GX library `8009329C..8009D8F4`, proven word for
+  word against Dino Thunder's (2003 SDK). Lift profile written: no known
+  stops (the first lift decides whether one is needed).

@@ -1,0 +1,16 @@
+{
+ "symbols": "symbols.txt",
+ "GXBegin": "80096620",
+ "GXBegin_sth": "800966CC",
+ "GXBegin_count_reg": 30,
+ "gxdata": [
+  13,
+  -20160
+ ],
+ "natives": "skipped (the Sagas matrix-load natives; not used by the Nimbus Lifter)",
+ "layout_checked": [],
+ "gx_lib": [
+  "8009329C",
+  "8009D8F4"
+ ]
+}

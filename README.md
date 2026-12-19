@@ -120,6 +120,8 @@ then.
   `dtk elf2dol`, every code and data byte is the same, so its 5,587 function
   names apply directly. (A first comparison that read the ELF's segments
   wrongly had called it a different build.)
+- **T+23 min** — The Direct GX profile: `GXBegin` (`80096620`) proven word
+  for word against Dino Thunder's; the lift profile written.
 - **T+20 min** — This repository's first commit: the host, scripts,
   launcher and tests from the Bionicle Heroes port, renamed for this game
   (`fn-gc`, `FN_*`, `scripts/fndisc.py`, disc ID and `main.dol` digest).
