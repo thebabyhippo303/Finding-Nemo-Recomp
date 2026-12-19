@@ -80,7 +80,7 @@ scripts/run.sh
 | Script | What it does |
 |---|---|
 | `scripts/setup.sh [DISC]` | Checks the tools, gets Eye of Providence, builds the host, stages your disc and lifts the game |
-| `scripts/build_eop.sh` | Downloads the Eye of Providence 0.1.5 release and checks its SHA-256 (`EOP_FROM_SOURCE=1` builds tag v0.1.5 instead) |
+| `scripts/build_eop.sh` | Downloads the Eye of Providence 0.1.6 release and checks its SHA-256 (`EOP_FROM_SOURCE=1` builds tag v0.1.6 instead) |
 | `scripts/build_host.sh` | Builds `build/fn-gc` |
 | `scripts/make_core.sh DISC` | Lifts `main.dol` into one native core at `-O2` with the pinned Nimbus Lifter |
 | `scripts/run.sh [DISC] [options]` | Plays: checks the disc, builds what is missing, starts `fn-gc` with the core and the renderer |
@@ -354,8 +354,8 @@ decoded by its own code straight into the XFB from the CPU, with no GX
 draws. Eye of Providence 0.1.4 and earlier showed only pictures the GPU
 made, so the movies stayed black while the game ran on. The change that
 shows a CPU-written XFB was made for Dino Thunder and this port and is
-released in **Eye of Providence 0.1.5** (tag commit `2da1430`), which
-`scripts/build_eop.sh` downloads and checks: `49ef132` (show the CPU's
+released in **Eye of Providence 0.1.5** (tag commit `2da1430`); `scripts/build_eop.sh`
+now downloads and checks 0.1.6, which carries them: `49ef132` (show the CPU's
 picture), `1824c61` and `2da1430` (no green flashes: only the copy's own
 rows count, and memory still zero is shown black). Checked on 0.1.5 from
 boot, off screen: 2,303 frames, no flashed frame, the logo movies play.
