@@ -92,7 +92,7 @@ README was lifted with this repository's profile (`lift/`) and the pinned
 kit on a 22-thread machine in 392 s; a whole `setup.sh` run on a fresh
 checkout has not been done yet. `EOP_LIB=/path/to/libsagas_live_graphics.so`
 uses a renderer library you already have; the movies need one built with the
-unreleased XFB change (see [Changes made to Eye of Providence](#changes-made-to-eye-of-providence)).
+unreleased XFB change (`49ef132`) (see [Changes made to Eye of Providence](#changes-made-to-eye-of-providence)).
 
 ### Launcher
 
@@ -345,9 +345,13 @@ then, taken from this repository's commits and the build's files.
 This game's intro movies (HVQM4) are decoded by its own code straight into
 the XFB from the CPU, with no GX draws. Eye of Providence 0.1.4 shows only
 pictures the GPU made, so on the release the movies stay black while the
-game runs on. A renderer change that presents a CPU-written XFB exists
-locally (made for Dino Thunder's Bink movies) and is **not released yet**;
-until it is, the movies need a renderer built with it (`EOP_LIB`).
+game runs on. The renderer change that presents a CPU-written XFB (made for
+Dino Thunder's Bink movies) is committed on Eye of Providence's `main` as
+[`49ef132`](https://github.com/thebabyhippo303/eye-of-providence/commit/49ef132)
+("XFB: show a picture the CPU wrote over a display copy") and is **not in a
+release yet**. Until it is, the movies need a renderer built from that
+commit, passed with `EOP_LIB`; everything in this README that shows a movie
+was played on that build.
 
 ## License and provenance
 
