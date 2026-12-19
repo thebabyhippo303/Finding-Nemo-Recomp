@@ -296,7 +296,7 @@ scripts/gate.sh                               # source rules (EoP required, no F
 | `launcher/launcher.py` | The GTK launcher (`--check` prints what is ready without a window) |
 | `scripts/` | Setup, play, launcher, desktop entry, renderer, host and core builds, disc check (`fndisc.py`), source gate |
 | `tests/smoke.sh` | The headless smoke run |
-| `third_party/hashi/` | Vendored Hashi components (MIT): `gc-dev` (DTK, memory card, SRAM) and `gc-cheats` |
+| `third_party/hashi/` | Vendored Hashi components (GPL-3.0): `gc-dev` (DTK, memory card, SRAM) and `gc-cheats` |
 | `docs/STATUS.md` | What is verified, the stops met and how each was closed |
 
 ## Timed development
@@ -363,8 +363,8 @@ boot, off screen: 2,303 frames, no flashed frame, the logo movies play.
 ## License and provenance
 
 The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
-The vendored Hashi components keep their MIT notice
-(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned commit `70c9e2c`),
+The vendored Hashi components are GPL-3.0, as upstream Hashi now is
+(`third_party/hashi/LICENSE`). Nimbus Lifter (pinned commit `70c9e2c`),
 Eye of Providence (0.1.5 release) and the game disc are not bundled and stay
 under their own terms. The host started from the BIONICLE Heroes port, whose
 lineage goes back through Power Rangers: Dino Thunder, Yu-Gi-Oh! The
