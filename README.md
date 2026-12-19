@@ -96,11 +96,12 @@ What each button does in the game is filled in as it is played.
 - Traveller's Tales engine data (`.nus`, `.hgo`, `.ter`, `.cut`, `.ani`),
   197 DSP-ADPCM sounds (`.adp`), 60 HVQM4 movies (`.h4m`, 606 MB; decoded by
   the game's own code, as in Battalion Wars).
-- `/GCNemo.elf` on the disc: the game's own executable with its symbol table
-  (5,587 named functions, entry `0x80003100`). It is **not** the same build
-  as `main.dol` (5 of 6 code and data sections differ; the main code is 4
-  bytes longer in `main.dol`), so its names are matched to `main.dol` by code
-  signature, never taken by address.
+- `/GCNemo.elf` on the disc: the game's own executable, not stripped, with
+  its symbol table (5,587 named functions, entry `0x80003100`). Converted to
+  a DOL (`dtk elf2dol`) it is byte-identical to `main.dol` in every code and
+  data section (the 48 differing bytes are all in the DOL header's section
+  table), so its function boundaries and names apply to `main.dol` as they
+  are. They stay in `../work`, outside this repository.
 
 ## Timed development
 
@@ -114,8 +115,11 @@ then.
 - **T+2–14 min** — Paused for the three earlier GameCube READMEs, which had
   fallen behind their work.
 - **T+15 min** — Intake: `GNEE78`, SDK April 2003, TT engine data, HVQM4
-  movies; the unstripped `/GCNemo.elf` found and checked against `main.dol`
-  (a different build).
+  movies; the unstripped `/GCNemo.elf` found.
+- **T+21 min** — `GCNemo.elf` checked against `main.dol`: converted with
+  `dtk elf2dol`, every code and data byte is the same, so its 5,587 function
+  names apply directly. (A first comparison that read the ELF's segments
+  wrongly had called it a different build.)
 - **T+20 min** — This repository's first commit: the host, scripts,
   launcher and tests from the Bionicle Heroes port, renamed for this game
   (`fn-gc`, `FN_*`, `scripts/fndisc.py`, disc ID and `main.dol` digest).

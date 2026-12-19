@@ -18,7 +18,7 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
   which started from the Super Mario Sunshine port, which started from the
   Beyblade VForce port (Hashi components under MIT in `third_party/hashi`,
   the DejaVu font for the IPL ROM font).
-- Function names: the game's own `/GCNemo.elf` on its disc (a different
-  build), matched to `main.dol` by code signature; the names stay in
-  `../work`, outside this repository.
+- Function names and boundaries: the game's own `/GCNemo.elf` on its disc,
+  byte-identical to `main.dol` in every section once converted with
+  `dtk elf2dol`; the names stay in `../work`, outside this repository.
 - Not used: any decompilation of this game, any emulator code.

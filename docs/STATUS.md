@@ -24,3 +24,9 @@
   bytes against the ELF's 1,325,148. A different build: its names are used
   only through signature matching.
 - 00:43 first commit: the Bionicle Heroes host and scripts, renamed.
+- 00:45 correction: the 00:40 comparison read the ELF's program segments
+  wrongly. `dtk elf2dol GCNemo.elf` gives a DOL whose code and data sections
+  are byte-identical to `main.dol` (all 48 differing bytes are in the DOL
+  header's section table, which dtk lays out with two extra small
+  sections). So the ELF is this build: `dtk elf config` gives its
+  `symbols.txt` with 5,587 functions, valid for `main.dol` by address.

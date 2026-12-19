@@ -52,7 +52,7 @@ fi
 [ -n "${EOP_LIB:-}" ] && [ -f "$EOP_LIB" ] || { echo "run: Eye of Providence is required: run scripts/setup.sh or set EOP_LIB" >&2; exit 1; }
 
 # (no --idle yet: this game's idle loop is found from a profile, then named here)
-# --rel-image: every battle-effect module at the address the game links it (written by make_core.sh)
+# --rel-image: a REL module at the address the game links it, when make_core.sh lifted any (none on this disc)
 # The performance overlay is on by default, as the launcher sets it (launcher.py: the rows of
 # eop/user/performance.ini); a start from here writes the same rows when there are none yet.
 if [ ! -f "$WORK/eop/user/performance.ini" ]; then
