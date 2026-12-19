@@ -23,8 +23,10 @@ step; `docs/STATUS.md` has the exact state.
 No pictures yet: the game has not been booted. They come with the first
 boot, captured from the Linux port.
 
-**Verified so far** — the disc intake and the lift (below): one native core
-of 5,759 functions. Not yet done: a boot, any picture, play, saves.
+**Verified so far** — the disc intake, the lift (one native core of 5,759
+functions) and a first boot with no stop: the memory card prompt, the game's
+save data created, the copyright screen, 60 FPS. Not yet done: the movies,
+the menus, play, loading a save.
 
 ## No game code or assets are in this repository
 
@@ -131,6 +133,8 @@ then.
 - **T+33 min** — Lifted on the desktop in 392 s: 5,759 guest functions, 296
   Direct GX sites, one 84 MB core. The SDK idle loop named from the game's
   symbols (`0x80077D40`) and passed to the host.
+- **T+30 min** — First boot, no stop: the memory card prompt at 60 FPS (the
+  first picture), the game's save data created, the copyright screen.
 
 ## License and provenance
 

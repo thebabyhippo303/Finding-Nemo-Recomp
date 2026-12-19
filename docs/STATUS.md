@@ -52,3 +52,11 @@
   self-loop at `0x80077D40` (`lwz r0,-25304(r13); cmplwi r0,0; beq` itself);
   `scripts/run.sh` passes `--idle 0x80077D40:-25304`, and the host checks
   those words against the DOL before using them.
+- 00:53 first boot (laptop, Eye of Providence 0.1.4 release, the core from
+  00:50): no stop. The DSP microcode is the AX Dino Thunder uses (0x1EC0
+  bytes, fnv `df45d3dc67675988`), already accepted by fingerprint. First
+  picture: "No Finding Nemo save data present on the Memory Card… Do you
+  want to create save data?", 60 FPS; "Create Save Data" writes it ("Creating
+  Save Data… Do not touch the Memory Card"); then the copyright screen. The
+  renderer reports the game drawing widescreen (16:9). `DVDOpen` warnings
+  for `LEVELS/START/START.*` files are the game probing for optional files.
