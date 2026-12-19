@@ -108,32 +108,32 @@ What each button does in the game is filled in as it is played.
 ## Timed development
 
 Clock started with the Owner's go, 2026-12-19 00:23:41 CST. Times are from
-then.
+then, taken from this repository's commits and the build's files.
 
 - **T+0** — Bring-up given: the disc archive and an empty repository
   (GPL-3.0 `LICENSE`).
 - **T+1–2 min** — The disc archive identified (a 7-Zip archive named
   `.zip`) and unpacked; the references re-read before starting.
-- **T+2–14 min** — Paused for the three earlier GameCube READMEs, which had
+- **T+2–13 min** — Paused for the three earlier GameCube READMEs, which had
   fallen behind their work.
-- **T+15 min** — Intake: `GNEE78`, SDK April 2003, TT engine data, HVQM4
+- **T+14 min** — Intake: `GNEE78`, SDK April 2003, TT engine data, HVQM4
   movies; the unstripped `/GCNemo.elf` found.
-- **T+20 min** — This repository's first commit: the host, scripts,
+- **T+15 min** — This repository's first commit: the host, scripts,
   launcher and tests from the Bionicle Heroes port, renamed for this game
   (`fn-gc`, `FN_*`, `scripts/fndisc.py`, disc ID and `main.dol` digest).
-- **T+21 min** — `GCNemo.elf` checked against `main.dol`: converted with
+- **T+17 min** — `GCNemo.elf` checked against `main.dol`: converted with
   `dtk elf2dol`, every code and data byte is the same, so its 5,587 function
   names apply directly. (A first comparison that read the ELF's segments
   wrongly had called it a different build.)
-- **T+23 min** — The Direct GX profile: `GXBegin` (`80096620`) proven word
+- **T+18 min** — The Direct GX profile: `GXBegin` (`80096620`) proven word
   for word against Dino Thunder's; the lift profile written.
-- **T+29 min** — First lift on the desktop stopped at `8006F1C4`: the game's
+- **T+20 min** — First lift on the desktop stopped at `8006F1C4`: the game's
   `_exit` stub (a zero word, then `blr`), reached only from `exit`. Named as
   a known stop in the profile, as in Battalion Wars and Bionicle Heroes.
-- **T+33 min** — Lifted on the desktop in 392 s: 5,759 guest functions, 296
+- **T+26 min** — Lifted on the desktop in 392 s: 5,759 guest functions, 296
   Direct GX sites, one 84 MB core. The SDK idle loop named from the game's
   symbols (`0x80077D40`) and passed to the host.
-- **T+30 min** — First boot, no stop: the memory card prompt at 60 FPS (the
+- **T+29 min** — First boot, no stop: the memory card prompt at 60 FPS (the
   first picture), the game's save data created, the copyright screen.
 
 ## License and provenance

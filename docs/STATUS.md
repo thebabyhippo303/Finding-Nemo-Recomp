@@ -23,19 +23,19 @@
   section), the others differ; `main.dol`'s main code section is 1,325,152
   bytes against the ELF's 1,325,148. A different build: its names are used
   only through signature matching.
-- 00:43 first commit: the Bionicle Heroes host and scripts, renamed.
-- 00:45 correction: the 00:40 comparison read the ELF's program segments
+- 00:39 first commit: the Bionicle Heroes host and scripts, renamed.
+- 00:41 correction: the 00:40 comparison read the ELF's program segments
   wrongly. `dtk elf2dol GCNemo.elf` gives a DOL whose code and data sections
   are byte-identical to `main.dol` (all 48 differing bytes are in the DOL
   header's section table, which dtk lays out with two extra small
   sections). So the ELF is this build: `dtk elf config` gives its
   `symbols.txt` with 5,587 functions, valid for `main.dol` by address.
-- 00:47 Direct GX profile (`lift/dgx.json`, `dgx_game.py` with the ELF's
+- 00:41 Direct GX profile (`lift/dgx.json`, `dgx_game.py` with the ELF's
   names): GXBegin `80096620` (header store `800966CC`, vertex count in r30),
   `__GXData` at `r13-20160`, GX library `8009329C..8009D8F4`, proven word for
   word against Dino Thunder's (2003 SDK). Lift profile written: no known
   stops (the first lift decides whether one is needed).
-- 00:52 first lift (5070, Kit 07 `c88fc71`, `-O2`, 12 jobs) stopped:
+- 00:43 first lift (5070, Kit 07 `c88fc71`, `-O2`, 12 jobs) stopped:
   "unknown PowerPC opcode at 8006F1C4 (00000000)". The game's own symbols
   name it: `_exit`, an 8-byte stub (a zero word, then `blr`), reached only by
   `bl` from `exit` (`8006A288`). On a GameCube that word raises an
@@ -52,7 +52,7 @@
   self-loop at `0x80077D40` (`lwz r0,-25304(r13); cmplwi r0,0; beq` itself);
   `scripts/run.sh` passes `--idle 0x80077D40:-25304`, and the host checks
   those words against the DOL before using them.
-- 00:53 first boot (laptop, Eye of Providence 0.1.4 release, the core from
+- 00:52 first boot (laptop, Eye of Providence 0.1.4 release, the core from
   00:50): no stop. The DSP microcode is the AX Dino Thunder uses (0x1EC0
   bytes, fnv `df45d3dc67675988`), already accepted by fingerprint. First
   picture: "No Finding Nemo save data present on the Memory Card… Do you
