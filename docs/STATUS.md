@@ -17,13 +17,13 @@
   Engine data of Traveller's Tales (`.nus` 44, `.hgo` 74, `.ter` 42, `.cut`
   98, `.ani` 176), 197 DSP-ADPCM `.adp` sounds, 60 HVQM4 `.h4m` movies
   (606 MB), 5 TPL textures. Disc SHA-256 `ff353d66…0446`.
+- 00:39 first commit: the Bionicle Heroes host and scripts, renamed.
 - 00:40 `/GCNemo.elf` (2,395,968 bytes): ELF32 PowerPC executable, not
   stripped, `.symtab` with 5,587 functions, entry `0x80003100`. Compared
   section by section with `main.dol`: 1 of 6 identical (a 6,848-byte data
   section), the others differ; `main.dol`'s main code section is 1,325,152
   bytes against the ELF's 1,325,148. A different build: its names are used
   only through signature matching.
-- 00:39 first commit: the Bionicle Heroes host and scripts, renamed.
 - 00:41 correction: the 00:40 comparison read the ELF's program segments
   wrongly. `dtk elf2dol GCNemo.elf` gives a DOL whose code and data sections
   are byte-identical to `main.dol` (all 48 differing bytes are in the DOL
@@ -60,3 +60,12 @@
   Save Data… Do not touch the Memory Card"); then the copyright screen. The
   renderer reports the game drawing widescreen (16:9). `DVDOpen` warnings
   for `LEVELS/START/START.*` files are the game probing for optional files.
+- 00:53 after the copyright screen the window stayed black (0 FPS) while
+  the game ran at full speed: its HVQM4 movies are decoded by the game's own
+  code straight into the XFB from the CPU, with no GX draws, and the
+  Eye of Providence 0.1.4 release shows only pictures the GPU made (the same
+  gap as Dino Thunder's Bink movies). On a local renderer build carrying the
+  unreleased XFB change (`EOP_LIB`), the Pixar logo movie plays.
+- 00:54 second start: no card prompt; the game found the save data it wrote
+  on the first start (the card works across a restart). The copyright
+  screen waits for a button.

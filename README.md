@@ -25,8 +25,9 @@ boot, captured from the Linux port.
 
 **Verified so far** — the disc intake, the lift (one native core of 5,759
 functions) and a first boot with no stop: the memory card prompt, the game's
-save data created, the copyright screen, 60 FPS. Not yet done: the movies,
-the menus, play, loading a save.
+save data created, the copyright screen, 60 FPS; a second start finds that
+save data; the intro movie (the Pixar logo) on a renderer build with the
+unreleased XFB change (see below). Not yet done: the menus, play.
 
 ## No game code or assets are in this repository
 
@@ -135,6 +136,19 @@ then, taken from this repository's commits and the build's files.
   symbols (`0x80077D40`) and passed to the host.
 - **T+29 min** — First boot, no stop: the memory card prompt at 60 FPS (the
   first picture), the game's save data created, the copyright screen.
+- **T+30 min** — The intro movies need the unreleased Eye of Providence XFB
+  change (the game writes them into the XFB from the CPU), as Dino Thunder's
+  do: black on the 0.1.4 release, the Pixar logo plays on a build with the
+  change. Second start: the game finds the save data from the first.
+
+## Changes made to Eye of Providence
+
+This game's intro movies (HVQM4) are decoded by its own code straight into
+the XFB from the CPU, with no GX draws. Eye of Providence 0.1.4 shows only
+pictures the GPU made, so on the release the movies stay black while the
+game runs on. A renderer change that presents a CPU-written XFB exists
+locally (made for Dino Thunder's Bink movies) and is **not released yet**;
+until it is, the movies need a renderer built with it (`EOP_LIB`).
 
 ## License and provenance
 
