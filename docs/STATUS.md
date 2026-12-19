@@ -83,3 +83,6 @@
   the first rings of bubbles (they burst into green bubbles as he passes),
   Marlin ahead, 30 FPS with stretches at 60. The README gallery is made
   from this play.
+- 01:04 forward with A held makes Nemo rise: over the rock ledge and
+  through the white ring above it. Level not finished in this session; a
+  save state is kept at the level's start.
