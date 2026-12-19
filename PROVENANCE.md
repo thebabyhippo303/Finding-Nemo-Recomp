@@ -6,8 +6,7 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
 
 - **BIONICLE Heroes GameCube port** (same owner, GPL-3.0-only,
   https://github.com/thebabyhippo303/Bionicle-heros-recomp) at `719c4c0`:
-  the host (`host/`), scripts, launcher, tests, build files and the
-  known-stops patch for a private copy of Kit 07, renamed (`fn-gc`, `FN_*`
+  the host (`host/`), scripts, launcher, tests and build files, renamed (`fn-gc`, `FN_*`
   switches, `scripts/fndisc.py`) and adapted to this game (disc ID, `main.dol`
   digest). It carries the save states and the draw-done ordering written in
   that port and in the Battalion Wars port. Its own provenance carries over
@@ -22,3 +21,8 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
   byte-identical to `main.dol` in every section once converted with
   `dtk elf2dol`; the names stay in `../work`, outside this repository.
 - Not used: any decompilation of this game, any emulator code.
+
+- **Lifter:** the public Nimbus Lifter at commit `70c9e2c` (pinned in
+  `scripts/make_core.sh`). It has the `known_stops` profile option inside it;
+  until 2026-12-19 this port carried that option as a patch to a private copy
+  of Kit 07 (`c88fc71`).

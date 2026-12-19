@@ -105,3 +105,5 @@
 - 01:18 save states: `--load-state` of the level-start state (field 10249)
   went straight into the level at 60 FPS; F5 at field 11395, swam to the
   sand, F7 back by the anemone, play went on.
+- 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. This game's boot checked on the published 0.1.5 library off screen: no flashed frame.
+- 2026-12-19 02:35 Lifter pin: the public Nimbus Lifter `70c9e2c` (known_stops is in it), replacing Kit 07 `c88fc71` plus this port's patch (`lift/kit07-known-stops.patch`, `scripts/patch_kit.sh`, both removed). Proven on Finding Nemo: relifted on the desktop with the unpatched `70c9e2c`, the core is byte-identical (`842b102c...`).

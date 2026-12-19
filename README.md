@@ -3,7 +3,7 @@
 A native static-recompilation port of **Disney-Pixar Finding Nemo**
 (GameCube, USA, Rev 1, `GNEE78`) built with the TNRP method: the game's
 PowerPC code is lifted ahead of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)
-Kit 07**) and compiled to a native module, and a GPL-3.0 host supplies guest
+commit `70c9e2c`**) and compiled to a native module, and a GPL-3.0 host supplies guest
 RAM, the Flipper device registers, timing and interrupts, pads, memory card,
 disc and the audio DSP's work. Graphics go only through
 **[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence)
@@ -30,13 +30,14 @@ step; `docs/STATUS.md` has the exact state.
 
 Captured directly from the Linux port in the EoP window, at 1× (640 × 480),
 with the performance overlay on, played live with the keyboard. The movie
-picture needs the unreleased renderer change below. The ring burst is a
+picture needs the renderer change below (released in Eye of Providence 0.1.5). The ring burst is a
 frame from the live feed.
 
 **Verified so far** — the disc intake, the lift (one native core of 5,759
 functions) and a boot with no stop: the memory card prompt, the game's save
 data created and found again on a second start; the logo movies and the
-level's film clip on a renderer build with the unreleased XFB change (see
+level's film clip, first on a renderer build with the XFB change, now
+released in Eye of Providence 0.1.5 (see
 below); the main menu, New Game, and the first level, "Going To School":
 its scene, then Nemo under control, swimming through the reef and through
 the rings of bubbles at 60 FPS (the game drops to its own 30 in scenes);
@@ -66,7 +67,7 @@ caches) is written to `../work` next to this checkout and is never committed
 ## Quick start
 
 ```sh
-# 1. Once: download Eye of Providence 0.1.4 (checksum pinned), build the host,
+# 1. Once: download Eye of Providence 0.1.5 (checksum pinned), build the host,
 #    unpack and check your disc, lift and compile the game (all into ../work).
 scripts/setup.sh "/path/to/your/Finding Nemo disc or archive"
 
@@ -79,9 +80,9 @@ scripts/run.sh
 | Script | What it does |
 |---|---|
 | `scripts/setup.sh [DISC]` | Checks the tools, gets Eye of Providence, builds the host, stages your disc and lifts the game |
-| `scripts/build_eop.sh` | Downloads the Eye of Providence 0.1.4 release and checks its SHA-256 (`EOP_FROM_SOURCE=1` builds tag v0.1.4 instead) |
+| `scripts/build_eop.sh` | Downloads the Eye of Providence 0.1.5 release and checks its SHA-256 (`EOP_FROM_SOURCE=1` builds tag v0.1.5 instead) |
 | `scripts/build_host.sh` | Builds `build/fn-gc` |
-| `scripts/patch_kit.sh` · `scripts/make_core.sh DISC` | Makes a private patched copy of Kit 07 (the known-stops option, below), then lifts `main.dol` into one native core at `-O2` |
+| `scripts/make_core.sh DISC` | Lifts `main.dol` into one native core at `-O2` with the pinned Nimbus Lifter |
 | `scripts/run.sh [DISC] [options]` | Plays: checks the disc, builds what is missing, starts `fn-gc` with the core and the renderer |
 | `scripts/launcher.sh` | The GTK launcher |
 | `scripts/desktop.py` | A desktop entry with the disc's banner |
@@ -91,8 +92,8 @@ disc), about 84 MB in `../work/ppc`. The core used for everything in this
 README was lifted with this repository's profile (`lift/`) and the pinned
 kit on a 22-thread machine in 392 s; a whole `setup.sh` run on a fresh
 checkout has not been done yet. `EOP_LIB=/path/to/libsagas_live_graphics.so`
-uses a renderer library you already have; the movies need one built with the
-unreleased XFB change (`49ef132`) (see [Changes made to Eye of Providence](#changes-made-to-eye-of-providence)).
+uses a renderer library you already have. The movies need Eye of Providence
+0.1.5 or later, which setup downloads (see [Changes made to Eye of Providence](#changes-made-to-eye-of-providence)).
 
 ### Launcher
 
@@ -182,9 +183,9 @@ anemone and play went on. The overlay reads low for a moment after a load
   library was proven against Dino Thunder's with them (`dgx_game.py`,
   `lift/dgx.json`).
 - **A known stop.** `_exit` (`8006F1C4`) is a zero word, then `blr`, reached
-  only from `exit`. Kit 07 stops on it by design; a private copy of the kit
-  gets the `known_stops` profile option (`lift/kit07-known-stops.patch`,
-  applied by `scripts/patch_kit.sh`; the original kit is never modified).
+  only from `exit`. The lifter stops on such a word by design; the lift
+  profile names it in `known_stops`, an option of the pinned Nimbus Lifter
+  (`70c9e2c`), which checks the word and emits the console's own stop there.
 - **The idle loop** is the SDK's `SelectThread` self-loop at `0x80077D40`,
   named by the game's symbols; `scripts/run.sh` passes it with `--idle`, and
   the host checks its words against the DOL before using it.
@@ -202,7 +203,7 @@ anemone and play went on. The overlay reads low for a moment after a load
 
 Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
 Linux, 15 GB) with the core described above and the Eye of Providence build
-with the unreleased XFB change (the release would show the movies black;
+with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.4 would show the movies black;
 the game's own work is the same), renderer at 1× (640 × 480), the
 performance overlay on, while the laptop also encoded a live stream. One
 route of real play was recorded from an empty card with `FN_PAD_RECORD`,
@@ -285,7 +286,7 @@ scripts/gate.sh                               # source rules (EoP required, no F
 | `host/gc_host.cpp` | The host: DOL/disc loader, Flipper device model (CP/PE/VI/PI/MI/DSP+ARAM+AI/DI/SI/EXI/GP), timing and interrupts, the EoP session (Direct GX records, audio, pads, overlay numbers), memory card, IPL RTC/SRAM/font, save states |
 | `host/gc_ax.cpp` | The AX DSP microcode's frame work: command lists, voice decode (ADPCM/PCM), resampling, mixing, AI-DMA output |
 | `host/gc_disc.cpp` | The disc image (or a bare `main.dol`): the DOL, the apploader's hand-off, the file table (FST) |
-| `lift/` | The lift profile, the Direct GX descriptor and the known-stops patch for a private copy of Kit 07 |
+| `lift/` | The lift profile (with its known stop) and the Direct GX descriptor |
 | `launcher/launcher.py` | The GTK launcher (`--check` prints what is ready without a window) |
 | `scripts/` | Setup, play, launcher, desktop entry, renderer, host and core builds, disc check (`fndisc.py`), source gate |
 | `tests/smoke.sh` | The headless smoke run |
@@ -342,23 +343,23 @@ then, taken from this repository's commits and the build's files.
 
 ## Changes made to Eye of Providence
 
-This game's intro movies (HVQM4) are decoded by its own code straight into
-the XFB from the CPU, with no GX draws. Eye of Providence 0.1.4 shows only
-pictures the GPU made, so on the release the movies stay black while the
-game runs on. The renderer change that presents a CPU-written XFB (made for
-Dino Thunder's Bink movies) is committed on Eye of Providence's `main` as
-[`49ef132`](https://github.com/thebabyhippo303/eye-of-providence/commit/49ef132)
-("XFB: show a picture the CPU wrote over a display copy") and is **not in a
-release yet**. Until it is, the movies need a renderer built from that
-commit, passed with `EOP_LIB`; everything in this README that shows a movie
-was played on that build.
+This game's movies (HVQM4: the logos and the levels' film clips) are
+decoded by its own code straight into the XFB from the CPU, with no GX
+draws. Eye of Providence 0.1.4 and earlier showed only pictures the GPU
+made, so the movies stayed black while the game ran on. The change that
+shows a CPU-written XFB was made for Dino Thunder and this port and is
+released in **Eye of Providence 0.1.5** (tag commit `2da1430`), which
+`scripts/build_eop.sh` downloads and checks: `49ef132` (show the CPU's
+picture), `1824c61` and `2da1430` (no green flashes: only the copy's own
+rows count, and memory still zero is shown black). Checked on 0.1.5 from
+boot, off screen: 2,303 frames, no flashed frame, the logo movies play.
 
 ## License and provenance
 
 The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
 The vendored Hashi components keep their MIT notice
-(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned Kit 07 commit),
-Eye of Providence (0.1.4 release) and the game disc are not bundled and stay
+(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned commit `70c9e2c`),
+Eye of Providence (0.1.5 release) and the game disc are not bundled and stay
 under their own terms. The host started from the BIONICLE Heroes port, whose
 lineage goes back through Power Rangers: Dino Thunder, Yu-Gi-Oh! The
 Falsebound Kingdom, Harvest Moon: A Wonderful Life and Super Mario Sunshine
