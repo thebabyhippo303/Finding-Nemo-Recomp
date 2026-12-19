@@ -201,6 +201,12 @@ anemone and play went on. The overlay reads low for a moment after a load
 
 ## Performance
 
+**Not a clean measurement; to be redone.** Every number below was taken
+while the same laptop also encoded the live stream (the encoder used about a
+full core) and showed the stream's pages, so it understates the port and is
+kept only until a clean run replaces it: an idle machine, the CPU clocks
+checked before the run, the conditions written beside the numbers.
+
 Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
 Linux, 15 GB) with the core described above and the Eye of Providence build
 with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.4 would show the movies black;
