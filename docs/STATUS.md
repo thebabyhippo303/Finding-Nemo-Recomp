@@ -35,3 +35,11 @@
   `__GXData` at `r13-20160`, GX library `8009329C..8009D8F4`, proven word for
   word against Dino Thunder's (2003 SDK). Lift profile written: no known
   stops (the first lift decides whether one is needed).
+- 00:52 first lift (5070, Kit 07 `c88fc71`, `-O2`, 12 jobs) stopped:
+  "unknown PowerPC opcode at 8006F1C4 (00000000)". The game's own symbols
+  name it: `_exit`, an 8-byte stub (a zero word, then `blr`), reached only by
+  `bl` from `exit` (`8006A288`). On a GameCube that word raises an
+  illegal-instruction exception. Named as a known stop in the profile
+  (`"known_stops": ["8006F1C4:00000000"]`, through `lift/kit07-known-stops.patch`
+  on a private copy of the kit), as in the Battalion Wars and Bionicle Heroes
+  ports. The `gcc2_compiled.` labels show the game was built with GCC.

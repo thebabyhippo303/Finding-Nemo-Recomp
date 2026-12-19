@@ -3,6 +3,9 @@
   "target": "gc",
   "id": "GNEE78",
   "options": {
-    "gx_profile": "dgx.json"
+    "gx_profile": "dgx.json",
+    "known_stops": [
+      "8006F1C4:00000000"
+    ]
   }
 }

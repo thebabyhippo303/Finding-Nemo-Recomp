@@ -125,6 +125,9 @@ then.
   wrongly had called it a different build.)
 - **T+23 min** — The Direct GX profile: `GXBegin` (`80096620`) proven word
   for word against Dino Thunder's; the lift profile written.
+- **T+29 min** — First lift on the desktop stopped at `8006F1C4`: the game's
+  `_exit` stub (a zero word, then `blr`), reached only from `exit`. Named as
+  a known stop in the profile, as in Battalion Wars and Bionicle Heroes.
 
 ## License and provenance
 
