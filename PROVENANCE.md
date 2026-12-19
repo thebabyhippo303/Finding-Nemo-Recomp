@@ -1,0 +1,24 @@
+# Provenance
+
+Everything in this repository is GPL-3.0-only unless a file says otherwise.
+
+## Started from
+
+- **BIONICLE Heroes GameCube port** (same owner, GPL-3.0-only,
+  https://github.com/thebabyhippo303/Bionicle-heros-recomp) at `719c4c0`:
+  the host (`host/`), scripts, launcher, tests, build files and the
+  known-stops patch for a private copy of Kit 07, renamed (`fn-gc`, `FN_*`
+  switches, `scripts/fndisc.py`) and adapted to this game (disc ID, `main.dol`
+  digest). It carries the save states and the draw-done ordering written in
+  that port and in the Battalion Wars port. Its own provenance carries over
+  with the files: it started from the Power Rangers: Dino Thunder port at
+  `69f0acf`, which started from the Yu-Gi-Oh! The Falsebound Kingdom port
+  (https://github.com/thebabyhippo303/Yu-Gi-Oh-The-Falsebound-Kingdom-Timed-Bring-Up
+  at `c73687c`), which started from the Harvest Moon: A Wonderful Life port,
+  which started from the Super Mario Sunshine port, which started from the
+  Beyblade VForce port (Hashi components under MIT in `third_party/hashi`,
+  the DejaVu font for the IPL ROM font).
+- Function names: the game's own `/GCNemo.elf` on its disc (a different
+  build), matched to `main.dol` by code signature; the names stay in
+  `../work`, outside this repository.
+- Not used: any decompilation of this game, any emulator code.

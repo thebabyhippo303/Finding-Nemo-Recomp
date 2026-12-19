@@ -1,0 +1,26 @@
+# Status
+
+## Timeline (2026-12-19, CST)
+
+- 00:23:41 the Owner's go: `Disney_Pixar Finding Nemo.zip` and an empty
+  repository (GPL-3.0 `LICENSE`).
+- 00:25 the archive is a 7-Zip file named `.zip` (its first bytes `7z BC AF
+  27 1C`); one member, `Disney-Pixar Finding Nemo (USA) (Rev 1).nkit.iso`,
+  1,011,677,184 bytes, unpacked into `../work/disc`.
+- 00:25-00:37 paused: the Battalion Wars, Bionicle Heroes and Dino Thunder
+  READMEs brought up to the template first.
+- 00:38 intake (`new_port.sh GNEE78`, into `../work/intake`): `GNEE78`
+  "Finding Nemo", 1,279 files; `main.dol` 2,044,096 bytes, SHA-256
+  `5042824c6036ce6b5c7f9f1d536e20c6e8e53a7af57887bfcf87f1bc0a5d2be9`, entry
+  `0x80003100`; no REL modules. SDK April 2003: GX Apr 21 2003 14:55:46; OS,
+  AX, AR, AI, ARQ, DSP, EXI, PAD, SI, VI, CARD Apr 17 2003; DVD Apr 22 2003.
+  Engine data of Traveller's Tales (`.nus` 44, `.hgo` 74, `.ter` 42, `.cut`
+  98, `.ani` 176), 197 DSP-ADPCM `.adp` sounds, 60 HVQM4 `.h4m` movies
+  (606 MB), 5 TPL textures. Disc SHA-256 `ff353d66…0446`.
+- 00:40 `/GCNemo.elf` (2,395,968 bytes): ELF32 PowerPC executable, not
+  stripped, `.symtab` with 5,587 functions, entry `0x80003100`. Compared
+  section by section with `main.dol`: 1 of 6 identical (a 6,848-byte data
+  section), the others differ; `main.dol`'s main code section is 1,325,152
+  bytes against the ELF's 1,325,148. A different build: its names are used
+  only through signature matching.
+- 00:43 first commit: the Bionicle Heroes host and scripts, renamed.
