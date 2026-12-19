@@ -51,7 +51,9 @@ if [ -z "${EOP_LIB:-}" ]; then
 fi
 [ -n "${EOP_LIB:-}" ] && [ -f "$EOP_LIB" ] || { echo "run: Eye of Providence is required: run scripts/setup.sh or set EOP_LIB" >&2; exit 1; }
 
-# (no --idle yet: this game's idle loop is found from a profile, then named here)
+# --idle: the SDK idle loop in SelectThread (lwz r0,-25304(r13); cmplwi r0,0; beq itself), named by the game's own
+# symbols (GCNemo.elf on its disc); the host checks these words against the DOL before using them.
+IDLE=(--idle 0x80077D40:-25304)
 # --rel-image: a REL module at the address the game links it, when make_core.sh lifted any (none on this disc)
 # The performance overlay is on by default, as the launcher sets it (launcher.py: the rows of
 # eop/user/performance.ini); a start from here writes the same rows when there are none yet.
@@ -61,6 +63,6 @@ if [ ! -f "$WORK/eop/user/performance.ini" ]; then
 fi
 REL_IMAGES=()
 [ -f "$WORK/rel-images.txt" ] && while read -r spec; do REL_IMAGES+=(--rel-image "$spec"); done < "$WORK/rel-images.txt"
-exec "$HOST" --core "$CORE" "${REL_IMAGES[@]}" \
+exec "$HOST" --core "$CORE" "${REL_IMAGES[@]}" "${IDLE[@]}" \
   --disc "$DISC" --eop "$EOP_LIB" \
   --eop-dir "$WORK/eop" --save-dir "$WORK/saves" "$@"

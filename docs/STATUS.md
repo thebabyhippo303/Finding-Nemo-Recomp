@@ -43,3 +43,12 @@
   (`"known_stops": ["8006F1C4:00000000"]`, through `lift/kit07-known-stops.patch`
   on a private copy of the kit), as in the Battalion Wars and Bionicle Heroes
   ports. The `gcc2_compiled.` labels show the game was built with GCC.
+- 00:50 second lift compiled (5070, Kit 07 `c88fc71` with the known-stops
+  patch, `-O2`, 12 jobs, 392 s): 5,759 guest functions, 296 Direct GX sites
+  in 125 files (125 scopes, 138 gather-pipe batches, 32 continuations, one
+  GXBegin lift), 19 functions with `mtmsr`; one core `GNEE78.so`, 83,862,928
+  bytes, SHA-256 `842b102c23cf1dabdddac3255c0a44dc8cf9699dd53fe1947fada7c477a41265`.
+- The SDK idle loop named from the game's own symbols: `SelectThread`'s
+  self-loop at `0x80077D40` (`lwz r0,-25304(r13); cmplwi r0,0; beq` itself);
+  `scripts/run.sh` passes `--idle 0x80077D40:-25304`, and the host checks
+  those words against the DOL before using them.
