@@ -18,18 +18,31 @@ step; `docs/STATUS.md` has the exact state.
 [Quick start](#quick-start) · [Controls](#controls) · [Status](#status) ·
 [Timed development](#timed-development)
 
-## Gameplay
+## Going To School gameplay
 
-No pictures yet: the game has not been booted. They come with the first
-boot, captured from the Linux port.
+| | |
+|---|---|
+| ![The first picture: no save data on the card, create it?](docs/screenshots/memory-card.png) | ![The Pixar logo movie, decoded by the game's own HVQM4 player](docs/screenshots/pixar-movie.png) |
+| ![The main menu: a 3D reef, Nemo and Dory swimming by; New Game, Load Game, Play Trailer](docs/screenshots/main-menu.png) | ![The first level: Going To School](docs/screenshots/going-to-school.png) |
+| ![The level's film clip: Nemo in his anemone](docs/screenshots/film-clip.png) | ![The level's scene: Marlin calls "Nemo!"](docs/screenshots/marlin.png) |
+| ![The goal: "…all those rings of bubbles on the way?"](docs/screenshots/rings-of-bubbles.png) | ![Nemo under control in the reef](docs/screenshots/reef.png) |
+| ![A ring of bubbles bursting as Nemo swims through](docs/screenshots/ring-burst.png) | ![Nemo over a rock ledge, the next ring ahead](docs/screenshots/ledge.png) |
+
+Captured directly from the Linux port in the EoP window, at 1× (640 × 480),
+with the performance overlay on, played live with the keyboard. The movie
+picture needs the unreleased renderer change below. The ring burst is a
+frame from the live feed.
 
 **Verified so far** — the disc intake, the lift (one native core of 5,759
-functions) and a first boot with no stop: the memory card prompt, the game's
-save data created, the copyright screen, 60 FPS; a second start finds that
-save data; the intro movie (the Pixar logo) on a renderer build with the
-unreleased XFB change (see below); the main menu, New Game, and the first
-level "Going To School" with Nemo under control, swimming. Not yet done: the
-level's goal (the rings of bubbles), finishing a level, the save after it.
+functions) and a boot with no stop: the memory card prompt, the game's save
+data created and found again on a second start; the logo movies and the
+level's film clip on a renderer build with the unreleased XFB change (see
+below); the main menu, New Game, and the first level, "Going To School":
+its scene, then Nemo under control, swimming through the reef and through
+the rings of bubbles, at the game's 30 FPS (60 in some stretches). Not yet
+done: finishing the level, the save the game writes after it, the other
+levels, a game started with the launcher's PLAY button, a controller,
+speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
 
@@ -84,7 +97,9 @@ The port's key table (the launcher's **Controls**):
 | `F5` / `F7` | Save state / load the newest state |
 | `F1` / `F3` / `F11` | Renderer menu / performance overlay / full screen |
 
-What each button does in the game is filled in as it is played.
+In the game so far: the stick swims, A continues a line of dialogue and
+picks in menus, Start skips a logo movie and pauses a level (Resume /
+Restart / Exit / Options). The rest is filled in as it is played.
 
 ## Status
 
@@ -145,6 +160,9 @@ then, taken from this repository's commits and the build's files.
 - **T+31–35 min** — The logo movies, the main menu (a 3D reef), New Game,
   the first level "Going To School": its film clip and scene, then Nemo
   under control, swimming through the reef (30 FPS).
+- **T+36–39 min** — Marlin's "And don't forget the rings!", then Nemo
+  through the first rings of bubbles; this README's gallery from the live
+  play.
 
 ## Changes made to Eye of Providence
 

@@ -79,3 +79,7 @@
   scene the overlay showed CPU 86% and Max 112% (little headroom on the
   laptop at 1×), Speed dipping to 93-97%. A save state made at the level's
   start.
+- 01:00-01:03 Marlin: "And don't forget the rings!"; Nemo swims through
+  the first rings of bubbles (they burst into green bubbles as he passes),
+  Marlin ahead, 30 FPS with stretches at 60. The README gallery is made
+  from this play.
