@@ -79,10 +79,29 @@
   scene the overlay showed CPU 86% and Max 112% (little headroom on the
   laptop at 1×), Speed dipping to 93-97%. A save state made at the level's
   start.
-- 01:00-01:03 Marlin: "And don't forget the rings!"; Nemo swims through
+- 00:56-00:59 Marlin: "And don't forget the rings!"; Nemo swims through
   the first rings of bubbles (they burst into green bubbles as he passes),
   Marlin ahead, 30 FPS with stretches at 60. The README gallery is made
   from this play.
-- 01:04 forward with A held makes Nemo rise: over the rock ledge and
+- 00:59 forward with A held makes Nemo rise: over the rock ledge and
   through the white ring above it. Level not finished in this session; a
   save state is kept at the level's start.
+- (Times of the two lines above corrected from the pictures' file times;
+  they had been written as 01:00-01:04.)
+- 01:00-01:05 route recorded live from an empty card (`FN_PAD_RECORD`,
+  `FN_FRAME_LOG`): card save created, the logo movies, menu, New Game,
+  Going To School, its film clip and scene, then about two minutes of
+  swimming. 16,626 fields, 52 pad changes. Controls learned: the stick steers
+  (up climbs, down dives, left/right turn), A swims forward.
+- 01:06-01:16 replays from an empty card, `--frames 16626`: real speed once,
+  uncapped twice. All three identical to the live run (12,110 pictures, each
+  at the same field with the same draw count). Swimming: 57.9 FPS at real
+  speed (1% low 28.8; 247 two-field pictures are the game's own, 95 late
+  pictures of 25-29 ms are the port's), 89.0 / 95.4 uncapped (1% low
+  40.7 / 45.9); whole route 2.0x real time uncapped. CPU-bound (CPU thread
+  ~83%, GPU <20% in the reef). Numbers in the README.
+- 01:17 launcher picture (`launcher.py` on this checkout: disc verified,
+  EoP 0.1.4 release, host built, core lifted).
+- 01:18 save states: `--load-state` of the level-start state (field 10249)
+  went straight into the level at 60 FPS; F5 at field 11395, swam to the
+  sand, F7 back by the anemone, play went on.
