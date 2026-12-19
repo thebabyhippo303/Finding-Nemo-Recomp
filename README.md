@@ -27,7 +27,9 @@ boot, captured from the Linux port.
 functions) and a first boot with no stop: the memory card prompt, the game's
 save data created, the copyright screen, 60 FPS; a second start finds that
 save data; the intro movie (the Pixar logo) on a renderer build with the
-unreleased XFB change (see below). Not yet done: the menus, play.
+unreleased XFB change (see below); the main menu, New Game, and the first
+level "Going To School" with Nemo under control, swimming. Not yet done: the
+level's goal (the rings of bubbles), finishing a level, the save after it.
 
 ## No game code or assets are in this repository
 
@@ -140,6 +142,9 @@ then, taken from this repository's commits and the build's files.
   change (the game writes them into the XFB from the CPU), as Dino Thunder's
   do: black on the 0.1.4 release, the Pixar logo plays on a build with the
   change. Second start: the game finds the save data from the first.
+- **T+31–35 min** — The logo movies, the main menu (a 3D reef), New Game,
+  the first level "Going To School": its film clip and scene, then Nemo
+  under control, swimming through the reef (30 FPS).
 
 ## Changes made to Eye of Providence
 

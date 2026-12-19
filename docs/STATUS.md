@@ -69,3 +69,13 @@
 - 00:54 second start: no card prompt; the game found the save data it wrote
   on the first start (the card works across a restart). The copyright
   screen waits for a button.
+- 00:55-00:58 the logo movies (Pixar, Disney Interactive, THQ, Traveller's
+  Tales; Start skips most), the main menu in 3D (a reef, fish swimming by;
+  New Game / Load Game / Play Trailer, 30 FPS), New Game, the first level
+  "Going To School": its film clip (Nemo in the anemone), the in-engine scene
+  (Marlin: "Nemo!", the rings of bubbles shown), Start pauses it (Resume /
+  Restart / Exit / Options). Then in control: Nemo swims through the reef
+  under the stick, Marlin following, 30 FPS. In the heavier moments of the
+  scene the overlay showed CPU 86% and Max 112% (little headroom on the
+  laptop at 1×), Speed dipping to 93-97%. A save state made at the level's
+  start.
