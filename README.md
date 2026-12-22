@@ -42,8 +42,8 @@ below); the main menu, New Game, and the first level, "Going To School":
 its scene, then Nemo under control, swimming through the reef and through
 the rings of bubbles at 60 FPS (the game drops to its own 30 in scenes);
 save states (F5, F7, `--load-state`); a recorded route that replays picture
-for picture, measured at real speed and uncapped (below). Not yet done: finishing the level, the save the game writes after it, the other
-levels, a game started with the launcher's PLAY button, a controller,
+for picture, measured at real speed and uncapped (below). The first level is finished and its save loads after a restart
+(2026-12-22, `docs/STATUS.md`). Not yet done: the later levels, a game started with the launcher's PLAY button, a controller,
 speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
@@ -115,13 +115,13 @@ started with its PLAY button has not been played yet.
 | Keyboard | GameCube | In Finding Nemo |
 |---|---|---|
 | Arrow keys | Control stick | Steer while swimming: up climbs, down dives, left / right turn; menus |
-| `X` | A | Swim forward; continue a line of dialogue; pick in menus |
-| `Z` | B | Not verified in play |
-| `C` / `S` | X / Y | Not verified in play |
-| `D` | Z | Not verified in play |
-| `Q` / `W` | L / R | Not verified in play |
-| `I` `J` `K` `L` | C-stick | Not verified in play |
-| `T` `F` `G` `H` | D-pad | Not verified in play |
+| `X` | A | Swim faster (hold); pick in menus |
+| `Z` | B | Hold to grab and carry; press to dart |
+| `C` / `S` | X / Y | No use while swimming |
+| `D` | Z | No use while swimming |
+| `Q` / `W` | L / R | No use while swimming |
+| `I` `J` `K` `L` | C-stick | No use while swimming |
+| `T` `F` `G` `H` | D-pad | Steer, like the stick |
 | `Return` | Start | Skip a logo movie or film clip; pause a level (Resume / Restart / Exit / Options) |
 | `F5` / `F7` | — | Save state / load the newest state |
 | `F1` / `F3` / `F11` | — | Renderer menu / performance overlay / full screen |
@@ -301,8 +301,8 @@ scripts/gate.sh                               # source rules (EoP required, no F
 
 ## Timed development
 
-Clock started with the Owner's go, 2026-12-19 00:23:41 CST. Times are from
-then, taken from this repository's commits and the build's files.
+Clock started 2026-12-19 00:23:41 CST. Times are from then, taken from this
+repository's commits and the build's files.
 
 - **T+0** — Bring-up given: the disc archive and an empty repository
   (GPL-3.0 `LICENSE`).

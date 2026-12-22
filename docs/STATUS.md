@@ -2,7 +2,7 @@
 
 ## Timeline (2026-12-19, CST)
 
-- 00:23:41 the Owner's go: `Disney_Pixar Finding Nemo.zip` and an empty
+- 00:23:41 start: `Disney_Pixar Finding Nemo.zip` and an empty
   repository (GPL-3.0 `LICENSE`).
 - 00:25 the archive is a 7-Zip file named `.zip` (its first bytes `7z BC AF
   27 1C`); one member, `Disney-Pixar Finding Nemo (USA) (Rev 1).nkit.iso`,
@@ -107,5 +107,23 @@
   sand, F7 back by the anemone, play went on.
 - 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. This game's boot checked on the published 0.1.5 library off screen: no flashed frame.
 - 2026-12-19 02:35 Lifter pin: the public Nimbus Lifter `70c9e2c` (known_stops is in it), replacing Kit 07 `c88fc71` plus this port's patch (`lift/kit07-known-stops.patch`, `scripts/patch_kit.sh`, both removed). Proven on Finding Nemo: relifted on the desktop with the unpatched `70c9e2c`, the core is byte-identical (`842b102c...`).
-- 2026-12-19 02:52 Performance numbers marked not clean (taken while the laptop also encoded the live stream); Owner rule: no measurement unless the run is clean. To be redone on an idle machine.
+- 2026-12-19 02:52 Performance numbers marked not clean (taken while the laptop also encoded the live stream); no measurement unless the run is clean. To be redone on an idle machine.
 - 2026-12-19 08:35 Eye of Providence 0.1.6 (tag commit `d5b8fdf`: a texture copy sampled through a larger texture descriptor sits at its top-left, which puts Budokai's projected shadows back under the fighters) pinned in `scripts/build_eop.sh`. This game was not re-run on 0.1.6.
+
+## 2026-12-22
+
+Played on the shared host [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) (`d0c9a8d`) with
+Eye of Providence 0.1.14 and the core of 2026-12-19, from an empty memory card, in slow motion where it got tight.
+
+- Going To School to its end in 6:51.26: the rings, Pearl led out of the cave, the clam fed, the boulders, the race to school
+  (2nd) and the baby clams, with all scenes and film clips.
+- The game's save after the level. After a restart it loaded, and the second level, Field Trip, was open and started.
+- Controls: stick and D-pad steer, A swims faster, B grabs and darts, Start pauses. X, Y, Z, L, R and the C-stick have no use
+  while swimming.
+- The sound from the logos to the level select was checked as data: no clicks. Nobody has listened to it yet.
+- Found: the whole game was shown squashed to 16:9. Its camera is 4:3 and it draws 512 pixels a line, which the renderer's
+  automatic aspect ratio took for widescreen. Fixed in Eye of Providence `2f348a0`. With 0.1.14 and older, choose
+  F1 > Video > Aspect ratio > 4:3.
+- Found: fringed lines on everything that moves in the Pixar logo, a movie stored as two TV fields. Fixed in Eye of
+  Providence `8889ed2`.
+- The pinned Nimbus Lifter's successor (`6243a59`) translates the game without a stop: 5,759 functions.
