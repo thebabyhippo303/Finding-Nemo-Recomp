@@ -1,4 +1,4 @@
-# Finding Nemo · GameCube to Linux - Windows & Android coming soon
+# Finding Nemo · GameCube to Linux - Windows & Android | Still needs work
 
 A native static-recompilation port of **Disney-Pixar Finding Nemo**
 (GameCube, USA, Rev 1, `GNEE78`) built with the TNRP method: the game's
