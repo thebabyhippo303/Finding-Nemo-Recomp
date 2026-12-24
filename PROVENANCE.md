@@ -34,3 +34,16 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
 licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
 copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
 header they had, as the copies here do.
+
+## Finished programs, version 0.1.3
+
+| System | File | SHA-256 |
+| :--- | :--- | :--- |
+| Linux x86-64 | `finding-nemo-gnee78-linux-x86_64.run` | `1c8f37ed02a03e0c76bb901a44c63ae310a746b3972f3cb6f4ae678969092224` |
+| Windows x64 | `finding-nemo-gnee78-windows-x86_64.exe` | `44b7edce82e7c2ba19d395d0d64ba4d073f51b966196d1fc277b7ad491274639` |
+| Android arm64 | `finding-nemo-gnee78-android-arm64.apk` | `a7a76f106b1c1d8cde656dcfdab55b8f9088720ff3b58ea56e3acf2e1e6acb6c` |
+
+- **Host:** https://github.com/thebabyhippo303/Kami-No-Shinden (`5edcd97a8040bb4d02544514998df20b15785244`)
+- **Renderer:** https://github.com/thebabyhippo303/eye-of-providence (`v0.1.21`)
+- **Lifter:** https://github.com/thebabyhippo303/Nimbus-Lifter (`3afce85e80091062fe991789825548c9d95c1408`)
+- **Bundled shader seed:** `initial_pipeline_cache.db` (58 verified Aurora pipelines precompiled at startup)

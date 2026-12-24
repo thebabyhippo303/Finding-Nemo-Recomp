@@ -25,11 +25,11 @@ step; `docs/STATUS.md` has the exact state.
 This standalone release was produced with **Recomp Die Press**, TNRP's streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
 
 - **More efficient & lightweight:** each game ships as one self-contained standalone launcher instead of a full multi-console hub, with direct intake for `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` discs.
-- **Current differences vs. TNRP's main Nimbus launcher:** Recomp Die Press builds are still missing a few features from TNRP's main Nimbus launcher — most notably our **pre-built shader tooling**. Until that shader tooling is integrated, **expect occasional mid-game shader compilation stutter** on first playthroughs as new effects appear.
+- **Pre-built Aurora shader warmup:** ships with a verified initial Aurora shader pipeline table (`initial_pipeline_cache.db`, **58 pipelines**) precompiled at startup so shaders warm up before gameplay begins, while any unseen shaders still compile seamlessly on demand.
 - **Same-day upgrades across every port:** because every Recomp Die Press title shares the same pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all Recomp Die Press ports can be re-pressed in a single day** so every game receives the update together.
 
 **Ports built with Recomp Die Press:**
-[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`)
+[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`) · [Power Rangers: Dino Thunder](https://github.com/thebabyhippo303/Power-Rangers-Dino-Thunder-Recomp) (`GRUE78`) · [BIONICLE](https://github.com/thebabyhippo303/Bionicle-GC-Recomp) (`GVOE69`) · [Teenage Mutant Ninja Turtles (2003)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP) (`GTFEA4`) · [Battalion Wars](https://github.com/thebabyhippo303/Batallion-Wars-recomp) (`G8WE01`) · [Army Men: RTS](https://github.com/thebabyhippo303/Army-Men-RTS-Recomp-) (`GARE5H`) · [Dragon Ball Z: Sagas, Budokai & Budokai 2](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-) (`GZEE70`/`GD7E70`/`GZ3E70`) · **[TNRP GameCube Vault](https://github.com/thebabyhippo303/TNRP-GameCube-Vault)** (all 16 games in one package)
 
 ---
 
@@ -81,16 +81,16 @@ caches) is written to `../work` next to this checkout and is never committed
 
 ## Quick start
 
-### Prebuilt Launchers ([`v0.1.2` on Releases](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/tag/v0.1.2))
+### Prebuilt Launchers ([`v0.1.3` on Releases](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/tag/v0.1.3))
 
-Download the standalone launcher for your platform (powered by [Eye of Providence `v0.1.18`](https://github.com/thebabyhippo303/eye-of-providence) with full-range radial sticks, per-axis invert/swap, C-stick sensitivity, fixed rebinding, and a live stick monitor), pick your legally dumped USA `GNEE78` disc, and press **Play**:
+Download the standalone launcher for your platform (powered by [Eye of Providence `v0.1.21`](https://github.com/thebabyhippo303/eye-of-providence) with full-range radial sticks, per-axis invert/swap, C-stick sensitivity, fixed rebinding, and a live stick monitor), pick your legally dumped USA `GNEE78` disc, and press **Play**:
 
-| Platform | Download (`v0.1.2`) | Size | How to run |
+| Platform | Download (`v0.1.3`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`finding-nemo-gnee78-linux-x86_64.run`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.2/finding-nemo-gnee78-linux-x86_64.run) | 69.1 MiB | `chmod +x finding-nemo-gnee78-linux-x86_64.run && ./finding-nemo-gnee78-linux-x86_64.run` |
-| **Windows x64** | [`finding-nemo-gnee78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.2/finding-nemo-gnee78-windows-x86_64.exe) | 42.5 MiB | Double-click to launch |
-| **Android arm64** | [`finding-nemo-gnee78-android-arm64.apk`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.2/finding-nemo-gnee78-android-arm64.apk) | 56.6 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.2/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`finding-nemo-gnee78-linux-x86_64.run`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.3/finding-nemo-gnee78-linux-x86_64.run) | 69.1 MiB | `chmod +x finding-nemo-gnee78-linux-x86_64.run && ./finding-nemo-gnee78-linux-x86_64.run` |
+| **Windows x64** | [`finding-nemo-gnee78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.3/finding-nemo-gnee78-windows-x86_64.exe) | 42.6 MiB | Double-click to launch |
+| **Android arm64** | [`finding-nemo-gnee78-android-arm64.apk`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.3/finding-nemo-gnee78-android-arm64.apk) | 56.7 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.3/SHA256SUMS) | — | Verify download integrity |
 
 ### Building from source
 
