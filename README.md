@@ -79,6 +79,19 @@ caches) is written to `../work` next to this checkout and is never committed
 
 ## Quick start
 
+### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup/releases/tag/v0.1.1))
+
+Download the standalone launcher for your platform (powered by [Eye of Providence `v0.1.17`](https://github.com/thebabyhippo303/eye-of-providence) with full-range radial sticks, per-axis invert/swap, C-stick sensitivity, fixed rebinding, and a live stick monitor), pick your legally dumped USA `GNEE78` disc, and press **Play**:
+
+| Platform | Download (`v0.1.1`) | Size | How to run |
+| :--- | :--- | ---: | :--- |
+| **Linux x86-64** | [`finding-nemo-gnee78-linux-x86_64.run`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup/releases/download/v0.1.1/finding-nemo-gnee78-linux-x86_64.run) | 69.1 MiB | `chmod +x finding-nemo-gnee78-linux-x86_64.run && ./finding-nemo-gnee78-linux-x86_64.run` |
+| **Windows x64** | [`finding-nemo-gnee78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup/releases/download/v0.1.1/finding-nemo-gnee78-windows-x86_64.exe) | 42.5 MiB | Double-click to launch |
+| **Android arm64** | [`finding-nemo-gnee78-android-arm64.apk`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup/releases/download/v0.1.1/finding-nemo-gnee78-android-arm64.apk) | 56.6 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup/releases/download/v0.1.1/SHA256SUMS) | — | Verify download integrity |
+
+### Building from source
+
 ```sh
 # 1. Once: download Eye of Providence 0.1.6 (checksum pinned), build the host,
 #    unpack and check your disc, lift and compile the game (all into ../work).
