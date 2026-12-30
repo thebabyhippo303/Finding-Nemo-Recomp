@@ -1,0 +1,26 @@
+{
+  "title": "Finding Nemo",
+  "slug": "finding-nemo-gnee78",
+  "version": "0.1.4",
+  "android_package": "org.nimbusrecomp.findingnemo",
+  "games": [
+    {
+      "id": "GNEE78",
+      "title": "Finding Nemo",
+      "console": "gc",
+      "main_dol_sha256": "5042824c6036ce6b5c7f9f1d536e20c6e8e53a7af57887bfcf87f1bc0a5d2be9",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}
