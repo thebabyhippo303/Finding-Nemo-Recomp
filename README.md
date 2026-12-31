@@ -252,7 +252,7 @@ checked before the run, the conditions written beside the numbers.
 
 Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
 Linux, 15 GB) with the core described above and the Eye of Providence build
-with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.5 would show the movies black;
+with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.4 would show the movies black;
 the game's own work is the same), renderer at 1× (640 × 480), the
 performance overlay on, while the laptop also encoded a live stream. One
 route of real play was recorded from an empty card with `FN_PAD_RECORD`,
@@ -374,7 +374,7 @@ repository's commits and the build's files.
   first picture), the game's save data created, the copyright screen.
 - **T+30 min** — The intro movies need the unreleased Eye of Providence XFB
   change (the game writes them into the XFB from the CPU), as Dino Thunder's
-  do: black on the 0.1.5 release, the Pixar logo plays on a build with the
+  do: black on the 0.1.4 release, the Pixar logo plays on a build with the
   change. Second start: the game finds the save data from the first.
 - **T+31–35 min** — The logo movies, the main menu (a 3D reef), New Game,
   the first level "Going To School": its film clip and scene, then Nemo
@@ -394,7 +394,7 @@ repository's commits and the build's files.
 
 This game's movies (HVQM4: the logos and the levels' film clips) are
 decoded by its own code straight into the XFB from the CPU, with no GX
-draws. Eye of Providence 0.1.5 and earlier showed only pictures the GPU
+draws. Eye of Providence 0.1.4 and earlier showed only pictures the GPU
 made, so the movies stayed black while the game ran on. The change that
 shows a CPU-written XFB was made for Dino Thunder and this port and is
 released in **Eye of Providence 0.1.5** (tag commit `2da1430`); `scripts/build_eop.sh`
