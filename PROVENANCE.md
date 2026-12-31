@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.4
+## Finished programs, version 0.1.5
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `finding-nemo-gnee78-linux-x86_64.run` | `206aeda13b3bb5b7a5fb823ede5ca0b5f5cf2e03dfd1104633cd2ea86a9e01a6` |
-| Windows x64 | `finding-nemo-gnee78-windows-x86_64.exe` | `a85bfc3be7f3d6bf4343999612e24027c49470db4240752e235492855c00ea03` |
-| Android arm64 | `finding-nemo-gnee78-android-arm64.apk` | `a5660a2e7d4bf9ec4fa1b0768e0265db67964663c236e5bc6b2791c83ec169f1` |
+| Linux x86-64 | `finding-nemo-gnee78-linux-x86_64.run` | `5390b3febd24dfd976bbd545cede8d30c3510dc9fba678e84cd6c83e75612d4c` |
+| Windows x64 | `finding-nemo-gnee78-windows-x86_64.exe` | `fa75e4741ee269f9e98ba42aefae61ec0a52da400792344a7e232ba80ac9aa61` |
+| Android arm64 | `finding-nemo-gnee78-android-arm64.apk` | `ae92ea193a0a058e502964b335bedde9ae76dcc40739b8c21b37ada5575c9dd8` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
@@ -20,8 +20,8 @@ These record how the programs were made. They don't say how far the game has bee
 
 | Part | Source | Revision |
 | :--- | :--- | :--- |
-| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.24` |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `6d4b5437bf5b5f779dc0931b54af9e8170af176b` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.26` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `66c75eb4c045be1be1324e05ce33ac24fa9ce8c0` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 

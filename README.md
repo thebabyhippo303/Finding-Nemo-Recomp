@@ -81,16 +81,16 @@ caches) is written to `../work` next to this checkout and is never committed
 
 ## Quick start
 
-### Prebuilt Launchers ([`v0.1.4` on Releases](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/tag/v0.1.4))
+### Prebuilt Launchers ([`v0.1.5` on Releases](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/tag/v0.1.5))
 
-Download the standalone launcher for your platform (powered by [Eye of Providence `v0.1.24`](https://github.com/thebabyhippo303/eye-of-providence) with full-range radial sticks, per-axis invert/swap, C-stick sensitivity, fixed rebinding, and a live stick monitor), pick your legally dumped USA `GNEE78` disc, and press **Play**:
+Download the standalone launcher for your platform (powered by [Eye of Providence `v0.1.26`](https://github.com/thebabyhippo303/eye-of-providence) with full-range radial sticks, per-axis invert/swap, C-stick sensitivity, fixed rebinding, and a live stick monitor), pick your legally dumped USA `GNEE78` disc, and press **Play**:
 
-| Platform | Download (`v0.1.4`) | Size | How to run |
+| Platform | Download (`v0.1.5`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`finding-nemo-gnee78-linux-x86_64.run`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.4/finding-nemo-gnee78-linux-x86_64.run) | 78.0 MiB | `chmod +x finding-nemo-gnee78-linux-x86_64.run && ./finding-nemo-gnee78-linux-x86_64.run` |
-| **Windows x64** | [`finding-nemo-gnee78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.4/finding-nemo-gnee78-windows-x86_64.exe) | 50.5 MiB | Double-click to launch |
-| **Android arm64** | [`finding-nemo-gnee78-android-arm64.apk`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.4/finding-nemo-gnee78-android-arm64.apk) | 64.7 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.4/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`finding-nemo-gnee78-linux-x86_64.run`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.5/finding-nemo-gnee78-linux-x86_64.run) | 78.0 MiB | `chmod +x finding-nemo-gnee78-linux-x86_64.run && ./finding-nemo-gnee78-linux-x86_64.run` |
+| **Windows x64** | [`finding-nemo-gnee78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.5/finding-nemo-gnee78-windows-x86_64.exe) | 50.7 MiB | Double-click to launch |
+| **Android arm64** | [`finding-nemo-gnee78-android-arm64.apk`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.5/finding-nemo-gnee78-android-arm64.apk) | 64.7 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Finding-Nemo-Recomp/releases/download/v0.1.5/SHA256SUMS) | — | Verify download integrity |
 
 ### Building from source
 
@@ -125,7 +125,7 @@ uses a renderer library you already have. The movies need Eye of Providence
 
 ### Launcher
 
-![The launcher: disc GNEE78 verified, Eye of Providence 0.1.4 (release), host built, one core lifted (main.dol); internal resolution, full screen, vertical sync, performance overlay and volume](docs/screenshots/launcher.png)
+![The launcher: disc GNEE78 verified, Eye of Providence 0.1.5 (release), host built, one core lifted (main.dol); internal resolution, full screen, vertical sync, performance overlay and volume](docs/screenshots/launcher.png)
 
 **Choose disc…** takes an ISO, NKit ISO or an archive (unpacked once into
 `../work/disc`); the cover is your disc's own banner. **Set up…** runs
@@ -138,9 +138,13 @@ same files. **Controls** lists the keys, **Saves folder** opens
 `../work/saves`. The picture is this launcher on this checkout; a game
 started with its PLAY button has not been played yet.
 
+## Rumble
+
+Game vibration reaches controllers and Android handhelds, at 33% strength by default; `F1` → Controls → Rumble switches it off or changes the strength.
+
 ## Real-Time AI (A.P.I.S)
 
-Eye of Providence `v0.1.24` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
+Eye of Providence `v0.1.26` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
 
 - **APIS Scout V2.1 (4×):** lightweight embedded real-time upscaler (~380K folded FP16 parameters) tailored for handhelds, iGPUs, and everyday GPUs.
 - **APIS Worker V2 (4×):** higher-quality embedded real-time upscaler (~4.09M folded FP16 parameters) tailored for discrete GPUs.
@@ -246,7 +250,7 @@ checked before the run, the conditions written beside the numbers.
 
 Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
 Linux, 15 GB) with the core described above and the Eye of Providence build
-with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.4 would show the movies black;
+with the XFB change at `49ef132` (now in the 0.1.5 release; 0.1.5 would show the movies black;
 the game's own work is the same), renderer at 1× (640 × 480), the
 performance overlay on, while the laptop also encoded a live stream. One
 route of real play was recorded from an empty card with `FN_PAD_RECORD`,
@@ -368,7 +372,7 @@ repository's commits and the build's files.
   first picture), the game's save data created, the copyright screen.
 - **T+30 min** — The intro movies need the unreleased Eye of Providence XFB
   change (the game writes them into the XFB from the CPU), as Dino Thunder's
-  do: black on the 0.1.4 release, the Pixar logo plays on a build with the
+  do: black on the 0.1.5 release, the Pixar logo plays on a build with the
   change. Second start: the game finds the save data from the first.
 - **T+31–35 min** — The logo movies, the main menu (a 3D reef), New Game,
   the first level "Going To School": its film clip and scene, then Nemo
@@ -388,7 +392,7 @@ repository's commits and the build's files.
 
 This game's movies (HVQM4: the logos and the levels' film clips) are
 decoded by its own code straight into the XFB from the CPU, with no GX
-draws. Eye of Providence 0.1.4 and earlier showed only pictures the GPU
+draws. Eye of Providence 0.1.5 and earlier showed only pictures the GPU
 made, so the movies stayed black while the game ran on. The change that
 shows a CPU-written XFB was made for Dino Thunder and this port and is
 released in **Eye of Providence 0.1.5** (tag commit `2da1430`); `scripts/build_eop.sh`

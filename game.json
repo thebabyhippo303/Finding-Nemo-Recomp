@@ -1,7 +1,7 @@
 {
   "title": "Finding Nemo",
   "slug": "finding-nemo-gnee78",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "android_package": "org.nimbusrecomp.findingnemo",
   "games": [
     {
